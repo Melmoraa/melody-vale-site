@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Wellness 💕</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to bottom right, #ffe6f0, #fff5fa);
+  text-align: center;
+  padding: 50px;
+}
+
+h1 {
+  color: #d63384;
+}
+
+p {
+  color: #555;
+}
+
+.question {
+  margin: 40px 0;
+}
+
+button {
+  background-color: #ff66a3;
+  border: none;
+  color: white;
+  padding: 12px 25px;
+  margin: 10px;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+button:hover {
+  background-color: #e0558f;
+  transform: scale(1.05);
+}
+
+.message {
+  margin-top: 15px;
+  font-size: 16px;
+  color: #444;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.show {
+  opacity: 1;
+}
+</style>
+</head>
+
+<body>
+
+<h1>You Said Yes 💕</h1>
+<p>I built this for you because I wanted you to feel chosen.</p>
+
+<div class="question">
+  <h3>Did you drink water today? 💧</h3>
+  <button onclick="showMessage('water', true)">Yes</button>
+  <button onclick="showMessage('water', false)">No</button>
+  <div id="water" class="message"></div>
+</div>
+
+<div class="question">
+  <h3>Did you eat something nourishing? 🥗</h3>
+  <button onclick="showMessage('food', true)">Yes</button>
+  <button onclick="showMessage('food', false)">No</button>
+  <div id="food" class="message"></div>
+</div>
+
+<div class="question">
+  <h3>Would you like a phone call? 📞</h3>
+  <button onclick="showMessage('call', true)">Yes please</button>
+  <button onclick="showMessage('call', false)">Maybe later</button>
+  <div id="call" class="message"></div>
+</div>
+
+<script>
+function showMessage(id, answer) {
+  const messageDiv = document.getElementById(id);
+
+  if (id === "water") {
+    messageDiv.innerText = answer
+      ? "Good 🥹 I love when you take care of yourself."
+      : "Go drink some water right now. Yes, right now. I care about you too much to let you dehydrate 💧💕";
+  }
+
+  if (id === "food") {
+    messageDiv.innerText = answer
+      ? "That makes me so happy. Nourish that beautiful body."
+      : "Please eat something warm. You deserve to feel good.";
+  }
+
+  if (id === "call") {
+    messageDiv.innerText = answer
+      ? "Okay… I’ll be waiting to hear your voice 💗"
+      : "That’s okay. I’m still thinking about you.";
+  }
+
+  messageDiv.classList.add("show");
+}
+</script>
+
+</body>
+</html>
